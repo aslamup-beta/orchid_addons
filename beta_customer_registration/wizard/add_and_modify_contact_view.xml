@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+        <record id="view_wiz_add_contact_part_inherit_department" model="ir.ui.view">
+            <field name="name">view.wiz.add.contact.part.inherit.department</field>
+            <field name="model">wiz.add.contact.part</field>
+            <field name="inherit_id" ref="beta_customisation.wiz_add_contact_form_part"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='wiz_line']/tree/field[@name='function']" position="after">
+                    <field name="company_id" invisible="1"/>
+                    <field name="contact_dept"
+                           attrs="{'required': [('company_id', '=', 6)]}"/>
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="view_wiz_modify_contact_inherit_department" model="ir.ui.view">
+            <field name="name">view.wiz.modify.contact.inherit.department</field>
+            <field name="model">wiz.modify.contact.part</field>
+            <field name="inherit_id" ref="beta_customisation.wiz_modify_contact_form_part"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='wiz_line']/tree/field[@name='function']" position="after">
+                    <field name="company_id" invisible="1"/>
+                    <field name="contact_dept"
+                           attrs="{'required': [('company_id', '=', 6)]}"/>
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="view_wiz_add_contact_inherit_department" model="ir.ui.view">
+            <field name="name">view.wiz.add.contact.inherit.department</field>
+            <field name="model">wiz.add.contact</field>
+            <field name="inherit_id" ref="beta_customisation.wiz_add_contact_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='wiz_line']/tree/field[@name='function']" position="after">
+                    <field name="company_id" invisible="1"/>
+                    <field name="contact_dept"
+                           attrs="{'required': [('company_id', '=', 6)]}"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</openerp>

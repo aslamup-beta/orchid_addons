@@ -219,6 +219,14 @@ class BetaPartner(models.Model):
     registration_type = fields.Selection([('new', 'Create New Customer'),('modify', 'Modify Existing Customer')], string="Request Type", default='new')
     change_summary = fields.Html(compute='_compute_change_summary', string="Changes Detected")
     change_summary_frozen = fields.Html(string="Approved Changes")
+    contact_dept = fields.Selection([
+        ('pro', 'Procurement'),
+        ('net', 'Networking'),
+        ('cs', 'Cyber Security'),
+        ('dc', 'Data Center'),
+        ('ot', 'OT Security'),
+        ('info', 'InfoSec / GRC'),
+    ], string='Department', default=False)
 
     def od_send_mail(self, template):
         ir_model_data = self.env['ir.model.data']
@@ -290,6 +298,7 @@ class BetaPartner(models.Model):
             contact = part_obj.create({
                 'name': self.contact_person,
                 'function': self.function,
+                'contact_dept': self.contact_dept,
                 'phone': self.phone,
                 'mobile': self.mobile,
                 'parent_id': company and company.id,
