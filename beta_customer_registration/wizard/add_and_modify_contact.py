@@ -43,6 +43,7 @@ class WizAddContactPartLine(models.TransientModel):
         ('net', 'Networking'),
         ('cs', 'Cyber Security'),
         ('dc', 'Data Center'),
+        ('opr', 'Operation'),
         ('ot', 'OT Security'),
         ('info', 'InfoSec / GRC'),
     ], string='Department', default=False)
@@ -104,6 +105,7 @@ class WizModifyContactLine(models.TransientModel):
         ('net', 'Networking'),
         ('cs', 'Cyber Security'),
         ('dc', 'Data Center'),
+        ('opr', 'Operation'),
         ('ot', 'OT Security'),
         ('info', 'InfoSec / GRC'),
     ], string='Department', default=False)
@@ -144,6 +146,7 @@ class WizAddContactLine(models.TransientModel):
         ('net', 'Networking'),
         ('cs', 'Cyber Security'),
         ('dc', 'Data Center'),
+        ('opr', 'Operation'),
         ('ot', 'OT Security'),
         ('info', 'InfoSec / GRC'),
     ], string='Department', default=False)

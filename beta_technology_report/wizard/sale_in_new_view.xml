@@ -62,6 +62,11 @@
                     </group>
                     <group></group>
                     <group></group>
+                    <group>
+                        <field name="sale_team_ids" widget="many2many_tags"/>
+                    </group>
+                    <group></group>
+                    <group></group>
 
                     <!--                         	    <group> -->
                     <!--                                <field name="copy_cust_am" string="Lead AM(Same as Customer AM)"/> -->
@@ -164,6 +169,7 @@
                     <field name="cost_sheet_id"/>
                     <button name="btn_open_cost" type="object" icon="STOCK_FIND" string="Open"/>
                     <field name="branch_id"/>
+                    <field name="sale_team_id"/>
                     <field name="pdt_grp_id"/>
                     <field name="solution_arc_id" attrs="{'column_invisible':[('company_id','!=', 6)]}"/>
                     <field name="po_status"/>
@@ -194,6 +200,7 @@
                     <field name="cost_sheet_id"/>
                     <button name="btn_open_cost" type="object" icon="STOCK_FIND" string="Open"/>
                     <field name="branch_id"/>
+                    <field name="sale_team_id"/>
                     <field name="pdt_grp_id"/>
                     <field name="sale_aftr_disc" string="Sales" sum="Total"/>
                     <field name="total_gp" string="Amended Profit" sum="Total"/>
@@ -226,6 +233,7 @@
 
                         <filter string="Company" domain="[]" context="{'group_by':'company_id'}"/>
                         <filter string="Branch" domain="[]" context="{'group_by':'branch_id'}"/>
+                        <filter string="Sale Team" domain="[]" context="{'group_by':'sale_team_id'}"/>
                         <filter string="Opp Creation Date" domain="[]" context="{'group_by':'opp_create_date'}"/>
                         <filter string="Technology Unit" domain="[]" context="{'group_by':'pdt_grp_id'}"/>
                         <filter string="Industry" domain="[]" context="{'group_by':'industry_id'}"/>

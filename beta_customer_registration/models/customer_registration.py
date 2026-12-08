@@ -224,6 +224,7 @@ class BetaPartner(models.Model):
         ('net', 'Networking'),
         ('cs', 'Cyber Security'),
         ('dc', 'Data Center'),
+        ('opr', 'Operation'),
         ('ot', 'OT Security'),
         ('info', 'InfoSec / GRC'),
     ], string='Department', default=False)

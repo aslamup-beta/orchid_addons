@@ -66,6 +66,7 @@ class lead_analysis_rpt_wiz_new(models.TransientModel):
                                 domain=[('is_company', '=', True), ('customer', '=', True)], string="Customer")
     wiz_line = fields.One2many('wiz.lead.analysis.data.new', 'wiz_id', string="Wiz Line")
     include_won_opps = fields.Boolean(string="Include Opportunities Won on the Above Dates")
+    sale_team_ids = fields.Many2many('crm.case.section', string="Sales Team")
 
     def od_get_company_id(self):
         return self.env.user.company_id
@@ -79,6 +80,7 @@ class lead_analysis_rpt_wiz_new(models.TransientModel):
         branch_ids = [pr.id for pr in self.branch_ids]
         sm_ids = [pr.id for pr in self.sm_ids]
         lead_am_ids = [pr.id for pr in self.lead_am_ids]
+        sale_team_ids = [pr.id for pr in self.sale_team_ids]
         user_id = self.env.user.id
         emp_id = self.env['hr.employee'].search([('user_id', '=', user_id)])
         include_won_opps = self.include_won_opps
@@ -103,6 +105,9 @@ class lead_analysis_rpt_wiz_new(models.TransientModel):
 
         if branch_ids:
             domain += [('od_branch_id', 'in', branch_ids)]
+
+        if sale_team_ids:
+            domain += [('section_id', 'in', sale_team_ids)]
 
         if sm_ids:
             domain += [('user_id', 'in', sm_ids)]
@@ -173,6 +178,7 @@ class lead_analysis_rpt_wiz_new(models.TransientModel):
             division_id = lead.od_division_id and lead.od_division_id.id
             sam_id = lead.user_id and lead.user_id.id
             lead_am_id = lead.od_lead_user_id and lead.od_lead_user_id.id or False
+            sale_team_id = lead.section_id and lead.section_id.id
 
             type = lead.type
             cost_sheet = self.env['od.cost.sheet'].search([('lead_id', '=', lead.id), ('status', '=', 'active')],
@@ -201,6 +207,7 @@ class lead_analysis_rpt_wiz_new(models.TransientModel):
                 'partner_id': partner_id,
                 'company_id': company_id,
                 'branch_id': branch_id,
+                'sale_team_id': sale_team_id,
                 'created_on': created_on,
                 'created_by_id': created_by_id,
                 'division_id': division_id,
@@ -255,6 +262,7 @@ class wiz_lead_analysis_rpt_new(models.TransientModel):
     rebate_amnt = fields.Float(string="Rebate Amount", digits=dp.get_precision('Account'))
     sm_io = fields.Text(string="Internal Notes")
     lst_up_dte = fields.Datetime(string="Last Update Date")
+    sale_team_id = fields.Many2one('crm.case.section', string="Sale Team")
 
     @api.multi
     def btn_open_opp(self):

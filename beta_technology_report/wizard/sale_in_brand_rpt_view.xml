@@ -28,6 +28,11 @@
                     <group></group>
                     <group></group>
                     <group>
+                        <field name="sale_team_ids" widget="many2many_tags"/>
+                    </group>
+                    <group></group>
+                    <group></group>
+                    <group>
                         <field name="sm_ids" widget="many2many_tags" context="{'sam_ids':1}"
                                groups="orchid_beta.groups_beta_admin,__export__.res_groups_192,orchid_beta.group_sale_department_mananger,__export__.res_groups_188,__export__.res_groups_238"/>
                     </group>
@@ -117,6 +122,7 @@
                     <field name="cost_sheet_id"/>
                     <button name="btn_open_cost" type="object" icon="STOCK_FIND" string="Open"/>
                     <field name="branch_id"/>
+                    <field name="sale_team_id"/>
                     <field name="brand_id"/>
                     <field name="total_cost" sum="Total"/>
                     <!-- 				 <field name="sup_cost" /> -->
@@ -146,6 +152,7 @@
 
                         <filter string="Company" domain="[]" context="{'group_by':'company_id'}"/>
                         <filter string="Branch" domain="[]" context="{'group_by':'branch_id'}"/>
+                        <filter string="Sale Team" domain="[]" context="{'group_by':'sale_team_id'}"/>
                         <filter string="Opp Creation Date" domain="[]" context="{'group_by':'opp_create_date'}"/>
 
 
