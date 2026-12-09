@@ -14,6 +14,7 @@ class opp_lost_rpt_wiz(models.TransientModel):
         created_by_ids = [pr.id for pr in self.created_by_ids]
         stage_ids = [pr.id for pr in self.stage_ids]
         branch_ids = [pr.id for pr in self.branch_ids]
+        sale_team_ids = [pr.id for pr in self.sale_team_ids]
         sm_ids = [pr.id for pr in self.sm_ids]
         lead_am_ids = [pr.id for pr in self.lead_am_ids]
         user_id = self.env.user.id
@@ -50,6 +51,9 @@ class opp_lost_rpt_wiz(models.TransientModel):
 
         if branch_ids:
             domain += [('od_branch_id', 'in', branch_ids)]
+
+        if sale_team_ids:
+            domain += [('section_id', 'in', sale_team_ids)]
 
         if sm_ids:
             domain += [('user_id', 'in', sm_ids)]
@@ -89,6 +93,7 @@ class opp_lost_rpt_wiz(models.TransientModel):
             od_class = lead.partner_id and lead.partner_id.od_class
             company_id = lead.company_id and lead.company_id.id
             branch_id = lead.od_branch_id and lead.od_branch_id.id
+            sale_team_id = lead.section_id and lead.section_id.id
             division_id = lead.od_division_id and lead.od_division_id.id
             sam_id = lead.user_id and lead.user_id.id
             lead_am_id = lead.od_lead_user_id and lead.od_lead_user_id.id or False
@@ -114,6 +119,7 @@ class opp_lost_rpt_wiz(models.TransientModel):
                 'partner_id': partner_id,
                 'company_id': company_id,
                 'branch_id': branch_id,
+                'sale_team_id': sale_team_id,
                 'od_class': od_class,
                 'opp_create_date': created_on,
                 'create_user_id': created_by_id,
@@ -156,3 +162,4 @@ class opp_lost_rpt(models.TransientModel):
     _inherit = 'wiz.opp.lost.data'
 
     total_cost = fields.Float(string="Cost", digits=dp.get_precision('Account'))
+    sale_team_id = fields.Many2one('crm.case.section', string="Sale Team")

@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <openerp>
     <data>
+        <record id="lost_opp_brand_rpt_wiz_inherit_sale_team" model="ir.ui.view">
+            <field name="name">lost.opp.brand.rpt.wiz.inherit.sale.team</field>
+            <field name="model">lost.opp.brand.rpt.wiz</field>
+            <field name="inherit_id" ref="beta_customisation.view_opp_lost_brand_rpt_wizard"/>
+            <field name="arch" type="xml">
+                <!-- the <group> that contains branch_ids -->
+                <xpath expr="//field[@name='branch_ids']/.." position="after">
+                    <group>
+                        <field name="sale_team_ids" widget="many2many_tags"/>
+                    </group>
+                    <group></group>
+                    <group></group>
+                </xpath>
+            </field>
+        </record>
+
         <record id="wiz_lost_opp_brand_rpt_data_tree_inherit" model="ir.ui.view">
             <field name="name">wiz.lost.opp.brand.rpt.data.tree.inherit</field>
             <field name="model">wiz.lost.opp.brand.rpt.data</field>
@@ -10,6 +26,9 @@
                 <!-- adjust the string to match the exact label used on your existing page -->
                 <xpath expr="//field[@name='sale_aftr_disc']" position="after">
                     <field name="total_cost" string="Cost" sum="Total"/>
+                </xpath>
+                <xpath expr="//field[@name='branch_id']" position="after">
+                    <field name="sale_team_id"/>
                 </xpath>
             </field>
         </record>
@@ -28,6 +47,7 @@
                             name="groupby_lost_year"
                             domain="[]"
                             context="{'group_by': 'lost_cancel_date:year'}"/>
+                    <filter string="Sale Team" domain="[]" context="{'group_by':'sale_team_id'}"/>
                 </xpath>
             </field>
         </record>

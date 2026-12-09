@@ -221,6 +221,7 @@ class opp_rev_sale_in_brand_wiz_extend(models.TransientModel):
             od_class = sheet.sudo().od_customer_id and sheet.sudo().od_customer_id.od_class
             company_id = sheet.company_id and sheet.company_id.id
             branch_id = sheet.od_branch_id and sheet.od_branch_id.id
+            sale_team_id = sheet.sale_team_id and sheet.sale_team_id.id
             sam_id = sheet.sales_acc_manager and sheet.sales_acc_manager.id
             lead_am_id = sheet.lead_id and sheet.lead_id.od_lead_user_id and sheet.lead_id.od_lead_user_id.id
             po_status = sheet.po_status
@@ -237,6 +238,7 @@ class opp_rev_sale_in_brand_wiz_extend(models.TransientModel):
                             'od_class': od_class,
                             'company_id': company_id,
                             'branch_id': branch_id,
+                            'sale_team_id': sale_team_id,
                             'bdm_user_id': bdm_user_id,
                             'date': date,
                             'stage_id': stage_id,
@@ -276,6 +278,7 @@ class wiz_sale_in_brand_rpt_ext(models.TransientModel):
     od_class = fields.Selection([('a', 'A'), ('b', 'B'), ('c', 'C'), ('r', 'R')], string="Class")
     company_id = fields.Many2one('res.company', string="Company")
     branch_id = fields.Many2one('od.cost.branch', string="Branch")
+    sale_team_id = fields.Many2one('crm.case.section', string="Sale Team")
     opp_id = fields.Many2one('crm.lead', string='Opportunity')
     opp_create_date = fields.Date(string="Opp Creation Date")
     bdm_user_id = fields.Many2one('res.users', string="Lead/Opp Created By")

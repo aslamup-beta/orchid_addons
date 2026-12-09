@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <record id="opp_rev_brand_rpt_wiz_inherit_sale_team" model="ir.ui.view">
+            <field name="name">opp.rev.brand.rpt.wiz.inherit.sale.team</field>
+            <field name="model">opp.rev.brand.rpt.wiz</field>
+            <field name="inherit_id" ref="orchid_cost_sheet.view_opp_rev_brand_rpt_wizard"/>
+            <field name="arch" type="xml">
+                <!-- the <group> that contains branch_ids -->
+                <xpath expr="//field[@name='branch_ids']/.." position="after">
+                    <group>
+                        <field name="sale_team_ids" widget="many2many_tags"/>
+                    </group>
+                    <group></group>
+                    <group></group>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="wiz_rev_brand_rpt_data_tree_inherit" model="ir.ui.view">
+            <field name="name">wiz.rev.brand.rpt.data.tree.inherit</field>
+            <field name="model">wiz.rev.brand.rpt.data</field>
+            <!-- point this to the actual xml id of the base form view -->
+            <field name="inherit_id" ref="orchid_cost_sheet.od_rev_opp_brand_tree_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='od_class']" position="after">
+                    <field name="sale_team_id"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="wiz_rev_brand_rpt_data_search_inherit">
+            <field name="name">wiz.rev.brand.rpt.data.search.inherit</field>
+            <field name="model">wiz.rev.brand.rpt.data</field>
+            <field name="inherit_id" ref="orchid_cost_sheet.ood_rev_opp_brand_search_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//filter[@string='Branch']" position="after">
+                    <filter string="Sale Team" domain="[]" context="{'group_by':'sale_team_id'}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</openerp>

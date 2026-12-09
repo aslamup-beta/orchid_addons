@@ -244,6 +244,7 @@ class opp_rev_rpt_wiz_new(models.TransientModel):
             industry_id = sheet.sudo().od_customer_id and sheet.sudo().od_customer_id.od_industry_id and sheet.sudo().od_customer_id.od_industry_id.id
             company_id = sheet.company_id and sheet.company_id.id
             branch_id = sheet.od_branch_id and sheet.od_branch_id.id
+            sale_team_id = sheet.sale_team_id and sheet.sale_team_id.id
             sam_id = sheet.lead_id and sheet.lead_id.user_id and sheet.lead_id.user_id.id
             lead_am_id = sheet.lead_id and sheet.lead_id.od_lead_user_id and sheet.lead_id.od_lead_user_id.id
             pre_sales_engineer =sheet.pre_sales_engineer and sheet.pre_sales_engineer.id
@@ -271,6 +272,7 @@ class opp_rev_rpt_wiz_new(models.TransientModel):
                                     'od_class':od_class,
                                     'company_id':company_id,
                                     'branch_id':branch_id,
+                                    'sale_team_id': sale_team_id,
                                     'industry_id':industry_id,
                                     'bdm_user_id':bdm_user_id ,
                                     'date':date,
@@ -305,6 +307,7 @@ class opp_rev_rpt_wiz_new(models.TransientModel):
                                     'od_class': od_class,
                                     'company_id': company_id,
                                     'branch_id': branch_id,
+                                    'sale_team_id': sale_team_id,
                                     'industry_id': industry_id,
                                     'bdm_user_id': bdm_user_id,
                                     'date': date,
@@ -339,6 +342,7 @@ class opp_rev_rpt_wiz_new(models.TransientModel):
                                     'od_class':od_class,
                                     'company_id':company_id,
                                     'branch_id':branch_id,
+                                    'sale_team_id': sale_team_id,
                                     'industry_id':industry_id,
                                     'bdm_user_id':bdm_user_id,
                                     'date':date,
@@ -375,6 +379,7 @@ class opp_rev_rpt_wiz_new(models.TransientModel):
                                 'od_class':od_class,
                                 'company_id':company_id,
                                 'branch_id':branch_id,
+                                'sale_team_id': sale_team_id,
                                 'industry_id':industry_id,
                                 'bdm_user_id':bdm_user_id,
                                 'date':date,
@@ -439,6 +444,7 @@ class wiz_rev_new_rpt(models.TransientModel):
     total_gp = fields.Float(string="Total GP",digits=dp.get_precision('Account'))
     mp_sales = fields.Float(string="MP Sales")
     branch_id =  fields.Many2one('od.cost.branch',string="Branch")
+    sale_team_id = fields.Many2one('crm.case.section', string="Sale Team")
     sam_id = fields.Many2one('res.users',string="Customer AM")
     lead_am_id = fields.Many2one('res.users',string="Lead AM")
     pre_sales_engineer =fields.Many2one('res.users',string="Pre-Sales Engineer")

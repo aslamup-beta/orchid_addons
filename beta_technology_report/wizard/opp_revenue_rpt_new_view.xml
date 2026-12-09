@@ -49,6 +49,11 @@
                     <group></group>
                     <group></group>
                     <group>
+                        <field name="sale_team_ids" widget="many2many_tags"/>
+                    </group>
+                    <group></group>
+                    <group></group>
+                    <group>
                         <field name="product_group_ids" widget="many2many_tags" string="Technology Unit"/>
                     </group>
                     <group></group>
@@ -166,6 +171,7 @@
                     <field name="expected_booking"/>
                     <field name="partner_id"/>
                     <field name="od_class"/>
+                    <field name="sale_team_id"/>
                     <field name="company_id" invisible="1"/>
                     <field name="stage_id"/>
                     <field name="cost_sheet_id"/>
@@ -198,6 +204,7 @@
                     <field name="expected_booking"/>
                     <field name="partner_id"/>
                     <field name="od_class"/>
+                    <field name="sale_team_id"/>
                     <field name="stage_id"/>
                     <field name="cost_sheet_id"/>
                     <button name="btn_open_cost" type="object" icon="STOCK_FIND" string="Open"/>
@@ -233,6 +240,7 @@
                         <filter string="Company" domain="[]" context="{'group_by':'company_id'}"/>
                         <filter string="Expected Closing Month" domain="[]" context="{'group_by':'expected_booking'}"/>
                         <filter string="Branch" domain="[]" context="{'group_by':'branch_id'}"/>
+                        <filter string="Sale Team" domain="[]" context="{'group_by':'sale_team_id'}"/>
                         <filter string="Technology Unit" domain="[]" context="{'group_by':'pdt_grp_id'}"/>
                         <filter string="Industry" domain="[]" context="{'group_by':'industry_id'}"/>
                         <filter string="Customer" domain="[]" context="{'group_by':'partner_id'}"/>

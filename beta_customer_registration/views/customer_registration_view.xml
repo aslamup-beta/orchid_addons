@@ -93,6 +93,7 @@
                                     <group>
                                         <field name="contact_person" attrs="{'required': [('registration_type', '!=', 'modify')], 'readonly': [('state', 'in', [ 'validate', 'refuse'])]}"/>
                                         <field name="function" attrs="{'required': [('registration_type', '!=', 'modify')], 'readonly': [('state', 'in', [ 'validate', 'refuse'])]}"/>
+                                        <field name="contact_dept" attrs="{'required': [('registration_type', '!=', 'modify')], 'readonly': [('state', 'in', [ 'validate', 'refuse'])]}"/>
                                         <field name="email" attrs="{'required': [('registration_type', '!=', 'modify')], 'readonly': [('state', 'in', [ 'validate', 'refuse'])]}"/>
                                         <field name="mobile" attrs="{'required': [('registration_type', '!=', 'modify')], 'readonly': [('state', 'in', [ 'validate', 'refuse'])]}"/>
                                         <field name="phone" attrs="{'required': [('registration_type', '!=', 'modify')], 'readonly': [('state', 'in', [ 'validate', 'refuse'])]}"/>
