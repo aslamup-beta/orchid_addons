@@ -20,6 +20,25 @@ import os
 _logger = logging.getLogger(__name__)
 _zatca = logging.getLogger('Zatca Debugger for account.invoice :')
 
+_BIDI_CHARS = (u'\u200b', u'\u200c', u'\u200d', u'\u200e', u'\u200f',
+               u'\u202a', u'\u202b', u'\u202c', u'\u202d', u'\u202e',
+               u'\u2066', u'\u2067', u'\u2068', u'\u2069', u'\ufeff')
+
+
+def _clean_xml_text(value):
+    """Return a UTF-8 byte string safe to concatenate into the XML."""
+    if not value:
+        return ''
+    if isinstance(value, str):
+        value = value.decode('utf-8', 'ignore')
+    for ch in _BIDI_CHARS:
+        value = value.replace(ch, u'')
+    value = value.strip()
+    value = (value.replace(u'&', u'&amp;')
+                  .replace(u'<', u'&lt;')
+                  .replace(u'>', u'&gt;'))
+    return value.encode('utf-8')
+
 
 class AccountInvoice(models.Model):
     _inherit = "account.invoice"
@@ -449,9 +468,10 @@ class AccountInvoice(models.Model):
             <cbc:DocumentCurrencyCode>SAR</cbc:DocumentCurrencyCode>
             <cbc:TaxCurrencyCode>SAR</cbc:TaxCurrencyCode>'''
         if self.bt_po_ref:
+            po_ref = _clean_xml_text(self.bt_po_ref)
             ubl_2_1 += '''
             <cac:OrderReference>
-                <cbc:ID>''' + str(self.bt_po_ref) + '''</cbc:ID>
+                <cbc:ID>''' + po_ref + '''</cbc:ID>
             </cac:OrderReference>'''
         if bt_3 != '388':  # BR-KSA-56
             # if 'Shop' in self.ref:
