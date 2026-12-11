@@ -23,6 +23,16 @@ class od_cost_sheet(models.Model):
     mat_delivery_notes = fields.Html(string='Material Delivery Notes')
     show_to_customer_mat_delivery_notes = fields.Boolean(string='Show to Customer', default=False)
     show_to_customer_vendor_only = fields.Boolean(string='Vendor Only Display', default=False)
+    mat_ren_select_all = fields.Boolean(string="Select All REN")
+
+    @api.onchange('mat_ren_select_all')
+    def onchange_check_all_mat_ren(self):
+        if self.mat_ren_select_all:
+            for x in self.mat_main_pro_line:
+                x.ren = True
+        else:
+            for x in self.mat_main_pro_line:
+                x.ren = False
 
     # Override the function to create new Sale In brand report include brands in all tabs
     def get_all_brand_vals(self):

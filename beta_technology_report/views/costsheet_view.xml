@@ -29,6 +29,9 @@
                 <xpath expr="//field[@name='cost_section_line']/tree/field[@name='name']" position="after">
                     <field name="hide_section_total"/>
                 </xpath>
+                <xpath expr="//field[@name='mat_select_all']" position="after">
+                    <field name="mat_ren_select_all"/>
+                </xpath>
                 <xpath expr="//field[@name='material_delivery_terms']" position="after">
                     <group col="4" colspan="2">
                         <h3>
