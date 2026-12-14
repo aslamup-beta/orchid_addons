@@ -8,7 +8,10 @@
             <field name="model">beta.employee.document.line.new</field>
             <field name="arch" type="xml">
                 <tree string="Employee Documents" editable="bottom">
-                    <field name="employee_id"/>
+                    <field name="employee_id"
+                           invisible="context.get('hide_employee', False)"/>
+                    <field name="out_employee_id"
+                           invisible="context.get('hide_out_employee', False)"/>
                     <field name="od_document_type_id"/>
                     <field name="document_referance"/>
                     <field name="issue_date"/>
@@ -28,6 +31,7 @@
                         <group>
                             <group>
                                 <field name="employee_id" invisible="1"/>
+                                <field name="out_employee_id" invisible="1"/>
                                 <field name="od_document_type_id"/>
                                 <field name="document_referance"/>
                             </group>
@@ -71,6 +75,26 @@
                         <field name="od_document_line_count_new" nolabel="1"/>
                         &lt;!&ndash;                        <field name="od_document_line_count_new" nolabel="1" widget="statinfo"/>&ndash;&gt;
                     </button>-->
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Smart button "New Documents" on the outsource Employee form -->
+        <record id="view_outsource_employee_form_inherit_od_document" model="ir.ui.view">
+            <field name="name">outsource.employee.form.inherit.od.document</field>
+            <field name="model">outsource.employee</field>
+            <field name="inherit_id" ref="beta_customisation.od_outsource_employee_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='od_open_attachement']" position="after">
+                    <button name="od_view_new_documents" type="object" class="oe_inline oe_stat_button"
+                            icon="fa-book">
+                        <div>
+                            <strong>
+                                <field name="od_document_line_count_new"/>
+                            </strong>
+                            <br/>New Documents
+                        </div>
+                    </button>
                 </xpath>
             </field>
         </record>

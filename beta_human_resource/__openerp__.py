@@ -6,7 +6,7 @@
     "category": "HR",
     "description": """ Beta Human Resourcet""",
     "website": "http://www.betait.net",
-    "depends": ['hr_expense', 'hr_contract', 'hr_holidays', 'orchid_hrms'],
+    "depends": ['hr_expense', 'hr_contract', 'hr_holidays', 'orchid_hrms', 'beta_customisation'],
     'data': [
         'security/ir.model.access.csv',
         'data/hr_doc_expiry_mails.xml',
