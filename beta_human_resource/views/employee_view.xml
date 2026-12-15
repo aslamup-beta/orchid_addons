@@ -73,7 +73,7 @@
                         <group>
                             <field name="short_addr" placeholder="e.g. RRRD2929"/>
                             <!-- add more fields here if you have them -->
-                            <!-- <field name="building_no"/> -->
+                             <field name="od_personal_email"/>
                             <!-- <field name="street_name"/> -->
                         </group>
                         <group>
