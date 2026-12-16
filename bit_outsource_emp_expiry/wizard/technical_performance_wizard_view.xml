@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+
+        <record id="view_technical_performance_wizard_form" model="ir.ui.view">
+            <field name="name">technical.performance.wizard.form</field>
+            <field name="model">technical.performance.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Technical Team - Performance Report">
+                    <group>
+                        <group>
+                            <field name="date_start"/>
+                        </group>
+                        <group>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+                    <group string="Technical Engineers">
+                        <field name="user_ids" nolabel="1" widget="many2many_tags"
+                               style="min-height: 150px;"/>
+                    </group>
+                    <div class="oe_grey" style="margin-top: 10px;">
+                        <p>
+                            <b>Note:</b> This report is used for the performance
+                            evaluation of the technical engineers (KPI, utilization
+                            and tickets handled) for the selected period.
+                        </p>
+                    </div>
+                    <footer>
+                        <button name="action_generate_report" type="object"
+                                string="Generate Report" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_technical_performance_wizard" model="ir.actions.act_window">
+            <field name="name">Technical Team - Performance Report</field>
+            <field name="res_model">technical.performance.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Change parent to your existing reporting menu -->
+        <menuitem id="menu_technical_performance_wizard"
+                  name="Tech Team Performance Report"
+                  parent="orchid_beta_project.od_menu_technical_sub"
+                  action="action_technical_performance_wizard"
+                  sequence="50"/>
+
+    </data>
+</openerp>
