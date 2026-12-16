@@ -8,9 +8,7 @@ class BetaEmployeeDocumentLineNew(models.Model):
     _description = 'Employee Document Line New'
     _order = 'id desc'
 
-    employee_id = fields.Many2one(
-        'hr.employee', string='Employee',
-        default=lambda self: self.env.context.get('active_id'))
+    employee_id = fields.Many2one('hr.employee', string='Employee')
     od_document_type_id = fields.Many2one(
         'od.employee.document.type', string='Document Type', required=True)
     document_referance = fields.Char(string='Document Reference')
@@ -19,6 +17,8 @@ class BetaEmployeeDocumentLineNew(models.Model):
     issue_date = fields.Date(string='Issue Date')
     expiry_date = fields.Date(string='Expiry Date')
     reminder_sent = fields.Boolean(string='Reminder Sent', default=False, copy=False)
+    out_employee_id = fields.Many2one(
+        'outsource.employee', string='Outsource Employee')
 
 
 class HrEmployee(models.Model):
@@ -53,13 +53,14 @@ class HrEmployee(models.Model):
 
     @api.multi
     def od_view_new_documents(self):
-        """Open the Documents list filtered to this employee, opened from
-        the 'Documents' smart button on the employee form."""
         self.ensure_one()
         action = self.env['ir.actions.act_window'].for_xml_id(
             'beta_human_resource', 'action_beta_employee_document_line_new')
         action['domain'] = [('employee_id', '=', self.id)]
-        action['context'] = {'default_employee_id': self.id}
+        action['context'] = {
+            'default_employee_id': self.id,
+            'hide_out_employee': True,  # hide the Outsource Employee column
+        }
         return action
 
     @api.model
@@ -106,3 +107,29 @@ class HrEmployee(models.Model):
                 emp_doc.write({'reminder_sent': True})
 
         return True
+
+
+class OutsourceEmployee(models.Model):
+    _inherit = 'outsource.employee'
+
+    od_document_line_ids = fields.One2many(
+        'beta.employee.document.line.new', 'out_employee_id', string='New Documents')
+    od_document_line_count_new = fields.Integer(
+        string='Document Count', compute='_compute_od_document_line_count')
+
+    @api.multi
+    def _compute_od_document_line_count(self):
+        for employee in self:
+            employee.od_document_line_count_new = len(employee.od_document_line_ids)
+
+    @api.multi
+    def od_view_new_documents(self):
+        self.ensure_one()
+        action = self.env['ir.actions.act_window'].for_xml_id(
+            'beta_human_resource', 'action_beta_employee_document_line_new')
+        action['domain'] = [('out_employee_id', '=', self.id)]
+        action['context'] = {
+            'default_out_employee_id': self.id,
+            'hide_employee': True,  # hide the Employee column
+        }
+        return action
