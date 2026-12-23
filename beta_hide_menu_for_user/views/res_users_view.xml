@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<openerp>
+    <data>
+        <!-- Standalone views: they do not inherit base.view_users_form, so a
+             problem in another module's users view cannot block this module.
+             The high priority number keeps them from becoming the default. -->
+        <record id="view_hide_menu_user_form" model="ir.ui.view">
+            <field name="name">beta.hide.menu.user.form</field>
+            <field name="model">res.users</field>
+            <field name="priority">999</field>
+            <field name="arch" type="xml">
+                <form string="Hide Menus" create="false" delete="false">
+                    <sheet>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="login" readonly="1"/>
+                        </group>
+                        <separator string="Hidden Menus"/>
+                        <p>The menus listed here, and all their sub-menus, are hidden for this user.</p>
+                        <!-- full_list: offer every menu, not only those visible to the person editing -->
+                        <field name="hidden_menu_ids" nolabel="1"
+                               context="{'ir.ui.menu.full_list': True}">
+                            <tree string="Hidden Menus">
+                                <field name="complete_name"/>
+                            </tree>
+                        </field>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_hide_menu_user_tree" model="ir.ui.view">
+            <field name="name">beta.hide.menu.user.tree</field>
+            <field name="model">res.users</field>
+            <field name="priority">999</field>
+            <field name="arch" type="xml">
+                <tree string="Hide Menus" create="false" delete="false">
+                    <field name="name"/>
+                    <field name="login"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_hide_menu_user" model="ir.actions.act_window">
+            <field name="name">Hide Menus</field>
+            <field name="res_model">res.users</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <!-- the main administrator always sees every menu -->
+            <field name="domain">[('id', '!=', 1)]</field>
+        </record>
+
+        <record id="action_hide_menu_user_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="1"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_hide_menu_user_tree"/>
+            <field name="act_window_id" ref="action_hide_menu_user"/>
+        </record>
+
+        <record id="action_hide_menu_user_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="2"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_hide_menu_user_form"/>
+            <field name="act_window_id" ref="action_hide_menu_user"/>
+        </record>
+
+        <menuitem id="menu_hide_menu_user" name="Hide Menus"
+                  parent="base.menu_users" action="action_hide_menu_user"
+                  sequence="50"/>
+    </data>
+</openerp>

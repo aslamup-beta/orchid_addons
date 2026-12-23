@@ -7,6 +7,11 @@
             <field name="model">od.cost.sheet</field>
             <field name="inherit_id" ref="orchid_cost_sheet.od_cost_sheet_form_view"/>
             <field name="arch" type="xml">
+                <xpath expr="//field[@name='od_cost_centre_id']" position="after">
+                    <field name="cs_type"
+                           attrs="{'required':[('state','in',('pmo','done'))], 'invisible':[('state','in',('draft','design_ready','submitted'))]}"/>
+
+                </xpath>
                 <xpath expr="//separator[@string='Brand Weight']" position="replace">
                     <separator string="Brand Weight (Includes MAT,TRN tabs)"/>
                 </xpath>
@@ -49,6 +54,46 @@
                     </group>
                 </field>
 
+                <xpath expr="//button[@name='print_new_cost_sheet']" position="after">
+                    <button name="print_latest_cost_sheet" string="Latest Print" type="object" class="oe_highlight"
+                            groups="orchid_beta.group_beta_presales_engineer,orchid_beta.group_beta_presales_manager,orchid_beta.group_executive_management_beta_1,__export__.res_groups_192,__export__.res_groups_193,__export__.res_groups_196,__export__.res_groups_206"
+                            attrs="{'invisible':[('state','not in',('draft','design_ready'))]}"/>
+
+                    <button name="print_latest_cost_sheet" string="Latest Print" type="object" class="oe_highlight"
+                            attrs="{'invisible':[('state','in',('draft','design_ready'))]}"/>
+
+
+                </xpath>
+
+                <xpath expr="//page[@string='Summary']" position="before">
+                    <page string="Custom Summary" name="od_custom_summary"
+                          attrs="{'invisible':[('company_id','!=', 6)]}">
+                        <group>
+                            <group>
+                                <field name="show_cus_summary"/>
+                            </group>
+                        </group>
+
+                        <field name="od_custom_summary_line_ids">
+                            <tree editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="uom_id"/>
+                                <field name="name"/>
+                                <field name="quantity"/>
+                                <field name="price_unit"/>
+                                <field name="price_subtotal" sum="Total"/>
+                                <field name="tax_percent"/>
+                                <field name="price_tax" sum="VAT"/>
+                                <field name="price_total" sum="Total incl. VAT"/>
+                            </tree>
+                        </field>
+                        <group class="oe_subtotal_footer oe_right">
+                            <field name="od_custom_summary_untaxed"/>
+                            <field name="od_custom_summary_tax"/>
+                            <field name="od_custom_summary_total"/>
+                        </group>
+                    </page>
+                </xpath>
             </field>
         </record>
     </data>

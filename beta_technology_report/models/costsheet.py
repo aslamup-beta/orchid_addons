@@ -24,6 +24,44 @@ class od_cost_sheet(models.Model):
     show_to_customer_mat_delivery_notes = fields.Boolean(string='Show to Customer', default=False)
     show_to_customer_vendor_only = fields.Boolean(string='Vendor Only Display', default=False)
     mat_ren_select_all = fields.Boolean(string="Select All REN")
+    cs_type = fields.Selection([('internal', 'Internal'), ('customer', 'Customer')],
+                                string="Project Type")
+
+    od_custom_summary_line_ids = fields.One2many(
+        'od.cost.sheet.custom.summary.line', 'cost_sheet_id',
+        string='Custom Summary Lines', copy=True)
+    # Shown on the reports: the VAT rate when every line has the same rate, otherwise 0
+    od_custom_summary_tax_percent = fields.Float(
+        string='VAT %', digits=(5, 2),
+        compute='_compute_od_custom_summary_tax_percent')
+    od_custom_summary_untaxed = fields.Float(
+        string='Total', digits=(16, 2),
+        compute='_compute_od_custom_summary_totals', store=True)
+    od_custom_summary_tax = fields.Float(
+        string='VAT Amount', digits=(16, 2),
+        compute='_compute_od_custom_summary_totals', store=True)
+    od_custom_summary_total = fields.Float(
+        string='Total After VAT', digits=(16, 2),
+        compute='_compute_od_custom_summary_totals', store=True)
+    show_cus_summary = fields.Boolean(string='Use this Summary', default=False)
+
+    @api.depends('od_custom_summary_line_ids.price_subtotal',
+                 'od_custom_summary_line_ids.price_tax')
+    def _compute_od_custom_summary_totals(self):
+        for sheet in self:
+            lines = sheet.od_custom_summary_line_ids
+            untaxed = sum(lines.mapped('price_subtotal'))
+            tax = sum(lines.mapped('price_tax'))
+            sheet.od_custom_summary_untaxed = untaxed
+            sheet.od_custom_summary_tax = tax
+            sheet.od_custom_summary_total = untaxed + tax
+
+    # no @api.depends on purpose: computed only when read (reports), never during form edits
+    @api.multi
+    def _compute_od_custom_summary_tax_percent(self):
+        for sheet in self:
+            rates = set(sheet.od_custom_summary_line_ids.mapped('tax_percent'))
+            sheet.od_custom_summary_tax_percent = rates.pop() if len(rates) == 1 else 0.0
 
     @api.onchange('mat_ren_select_all')
     def onchange_check_all_mat_ren(self):
@@ -132,6 +170,12 @@ class od_cost_sheet(models.Model):
 
         return res
 
+    def print_latest_cost_sheet(self, cr, uid, ids, context=None):
+        self.update_cost_sheet(cr, uid, ids, context=context)
+        self.double_check_vat(cr, uid, ids, context=context)
+            # self.check_payment_term(cr,uid,ids,context=context)
+        return self.pool['report'].get_action(cr, uid, ids, 'report.new_financial_proposal', context=context)
+
 
 class od_cost_all_brand_weight(models.Model):
     _name = 'od.cost.all.brand.weight'
@@ -167,3 +211,37 @@ class OdCostSectionLine(models.Model):
     _inherit = 'od.cost.section.line'
 
     hide_section_total = fields.Boolean(string="Hide Section Total", default=False)
+
+
+class OdCostSheetCustomSummaryLine(models.Model):
+    _name = 'od.cost.sheet.custom.summary.line'
+    _description = 'Cost Sheet Custom Summary Line'
+    _order = 'cost_sheet_id, sequence, id'
+
+    cost_sheet_id = fields.Many2one(
+        'od.cost.sheet', string='Cost Sheet',
+        required=True, ondelete='cascade', index=True)
+    sequence = fields.Integer(default=10)
+    uom_id = fields.Many2one('product.uom', string='Unit of Measure')
+    name = fields.Text(string='Item', required=True)
+    quantity = fields.Float(string='Quantity', digits=(16, 2), default=1.0)
+    price_unit = fields.Float(string='Unit Price (SAR)', digits=(16, 2))
+    price_subtotal = fields.Float(
+        string='Total Price (SAR)', digits=(16, 2),
+        compute='_compute_amounts', store=True)
+    tax_percent = fields.Float(string='VAT %', digits=(5, 2), default=15.0)
+    price_tax = fields.Float(
+        string='VAT Amount', digits=(16, 2),
+        compute='_compute_amounts', store=True)
+    price_total = fields.Float(
+        string='Total incl. VAT', digits=(16, 2),
+        compute='_compute_amounts', store=True)
+
+    @api.depends('quantity', 'price_unit', 'tax_percent')
+    def _compute_amounts(self):
+        for line in self:
+            subtotal = round(line.quantity * line.price_unit, 2)
+            tax = round(subtotal * line.tax_percent / 100.0, 2)
+            line.price_subtotal = subtotal
+            line.price_tax = tax
+            line.price_total = subtotal + tax
