@@ -77,7 +77,7 @@ class hr_holidays(models.Model):
         uid = self._uid
         related_user_id = employee.user_id and employee.user_id.id
         first_user_id = employee.od_first_manager_id and employee.od_first_manager_id.id
-        first_user_id_list = [first_user_id,2501,101,12]
+        first_user_id_list = [first_user_id,2501,101,12,268]
         if not related_user_id:
             raise Warning("Related User Not Set In Employee Profile")
         manager_id  = employee.parent_id and employee.parent_id.id or False
