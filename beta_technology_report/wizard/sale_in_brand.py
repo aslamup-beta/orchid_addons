@@ -45,7 +45,7 @@ class opp_rev_sale_in_brand_wiz(models.TransientModel):
         lead_date_end = self.lead_date_end
         wiz_id = self.id
         company_id = self.company_id and self.company_id.id
-        domain = [('status', '=', 'active'), ('state', 'in', ('approved', 'done', 'modify', 'change', 'analytic_change',
+        domain = [('cs_type','!=','internal'),('status', '=', 'active'), ('state', 'in', ('approved', 'done', 'modify', 'change', 'analytic_change',
                                                               'change_processed', 'redistribution_processed'))]
         domain2 = []
 

@@ -181,7 +181,7 @@ class lead_analysis_rpt_wiz_new(models.TransientModel):
             sale_team_id = lead.section_id and lead.section_id.id
 
             type = lead.type
-            cost_sheet = self.env['od.cost.sheet'].search([('lead_id', '=', lead.id), ('status', '=', 'active')],
+            cost_sheet = self.env['od.cost.sheet'].search([('lead_id', '=', lead.id),('cs_type','!=','internal'), ('status', '=', 'active')],
                                                           limit=1)
             sheet_id = cost_sheet and cost_sheet.id
             mp_sales = cost_sheet and cost_sheet.a_total_manpower_sale or 0.0

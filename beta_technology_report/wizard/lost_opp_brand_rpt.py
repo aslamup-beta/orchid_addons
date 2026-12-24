@@ -92,7 +92,7 @@ class lost_opp_brand_rpt_wiz(models.TransientModel):
             sale_team_id = lead.section_id and lead.section_id.id
             sam_id = lead.user_id and lead.user_id.id
             lead_am_id = lead.od_lead_user_id and lead.od_lead_user_id.id or False
-            cost_sheet = self.env['od.cost.sheet'].search([('lead_id', '=', lead.id), ('status', '=', 'active')],
+            cost_sheet = self.env['od.cost.sheet'].search([('lead_id', '=', lead.id),('cs_type','!=','internal'), ('status', '=', 'active')],
                                                           limit=1)
             sheet_id = cost_sheet and cost_sheet.id
             rebate = cost_sheet and cost_sheet.prn_ven_reb_cost or 0.0

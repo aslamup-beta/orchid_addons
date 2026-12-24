@@ -65,7 +65,7 @@
 
                 </xpath>
 
-                <xpath expr="//page[@string='Summary']" position="before">
+                <xpath expr="//page[@string='Summary']" position="after">
                     <page string="Custom Summary" name="od_custom_summary"
                           attrs="{'invisible':[('company_id','!=', 6)]}">
                         <group>

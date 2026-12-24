@@ -166,7 +166,7 @@ class opp_rev_rpt_wiz_new(models.TransientModel):
 
         wiz_id = self.id
         company_id = self.company_id and self.company_id.id
-        domain = [('status','=','active')]
+        domain = [('cs_type','!=','internal'),('status','=','active')]
         domain2= []
 
 #         if cust_class:

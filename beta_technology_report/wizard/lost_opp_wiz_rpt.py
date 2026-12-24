@@ -98,7 +98,7 @@ class opp_lost_rpt_wiz(models.TransientModel):
             sam_id = lead.user_id and lead.user_id.id
             lead_am_id = lead.od_lead_user_id and lead.od_lead_user_id.id or False
             type = lead.type
-            cost_sheet = self.env['od.cost.sheet'].search([('lead_id', '=', lead.id), ('status', '=', 'active')],
+            cost_sheet = self.env['od.cost.sheet'].search([('lead_id', '=', lead.id),('cs_type','!=','internal'), ('status', '=', 'active')],
                                                           limit=1)
             sheet_id = cost_sheet and cost_sheet.id
             mp_sales = cost_sheet and cost_sheet.a_total_manpower_sale or 0.0
