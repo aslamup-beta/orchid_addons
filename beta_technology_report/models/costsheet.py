@@ -171,7 +171,7 @@ class od_cost_sheet(models.Model):
         return res
 
     def print_latest_cost_sheet(self, cr, uid, ids, context=None):
-        self.update_cost_sheet(cr, uid, ids, context=context)
+        # self.update_cost_sheet(cr, uid, ids, context=context)
         self.double_check_vat(cr, uid, ids, context=context)
             # self.check_payment_term(cr,uid,ids,context=context)
         return self.pool['report'].get_action(cr, uid, ids, 'report.new_financial_proposal', context=context)

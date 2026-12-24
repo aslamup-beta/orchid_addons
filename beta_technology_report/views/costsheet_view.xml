@@ -54,14 +54,13 @@
                     </group>
                 </field>
 
-                <xpath expr="//button[@name='print_new_cost_sheet']" position="after">
-                    <button name="print_latest_cost_sheet" string="Latest Print" type="object" class="oe_highlight"
+                <xpath expr="//button[@name='print_cost_sheet']" position="after">
+                    <button name="print_latest_cost_sheet" string="Print(EN)" type="object" class="oe_highlight"
                             groups="orchid_beta.group_beta_presales_engineer,orchid_beta.group_beta_presales_manager,orchid_beta.group_executive_management_beta_1,__export__.res_groups_192,__export__.res_groups_193,__export__.res_groups_196,__export__.res_groups_206"
                             attrs="{'invisible':[('state','not in',('draft','design_ready'))]}"/>
 
-                    <button name="print_latest_cost_sheet" string="Latest Print" type="object" class="oe_highlight"
+                    <button name="print_latest_cost_sheet" string="Print(EN)" type="object" class="oe_highlight"
                             attrs="{'invisible':[('state','in',('draft','design_ready'))]}"/>
-
 
                 </xpath>
 
